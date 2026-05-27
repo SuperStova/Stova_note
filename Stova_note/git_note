@@ -1,0 +1,44 @@
+#文本界面浏览器  tig
+
+#跟踪（commit之前，把文件放入暂存区）
+git add 文件名
+git add *     不推荐
+git add .     /*跟踪目录下所有文件*/
+
+#切换目录
+cd 目录名
+cd -   /*切换到上一个目录*/
+cd ..  /*切换到上一级目录*/
+
+#提交到本地仓库
+git commit -m "版本名字”
+git commit -a -v      /*可以跳过add并且能看到提交信息*/
+
+#提交到远程仓库
+git push -u origin master
+
+#切换支路
+git checkout -b 支路名称    /*创建新的支路并切换*/
+git checkout 支路名称    /*切换到新的支路*/
+git checkout 文件名      /*回到选中文件未修改的时候*/
+git checkout 版本号     /*切换到选中的版本*/
+git branch    /*查看支路树*/
+
+#查看日志
+git log -p   /*查看历史以及修改记录*/
+
+#查看差异
+git diff            /*查看工作区与暂存区的区别*/
+git diff --cached   /*查看暂存区上一次提交文件的区别*/   
+git diff 文件名/支路/版本号 文件名/支路/版本号    /*查看两者之间的区别*/
+
+#删除文件
+git rm --cached 文件名     /*删除暂存区中的文件*/
+git rm -f 文件名              /*删除暂存区和本地中的文件*/
+
+#查找跟踪文件
+git ls-files          /*查找被add的文件*/
+
+#撤回
+git reset --hard HEAD   /*文件还未提交到暂存区，回到最新一次历史记录*/
+git reset --hard HEAD^    /*文件已提交到暂存区，回到最新一次的上一次的历史记录*/
